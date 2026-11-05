@@ -40,7 +40,7 @@ namespace Sixnet.Web.Mvc.Controllers
 
         static List<ControllerActionInfo> GetControllerAuthActionInfosCore(ControllerActionDescriptorOptions options, IEnumerable<Type> controllerTypes)
         {
-            var actionDescriptors = SixnetContainer.GetService<IActionDescriptorCollectionProvider>().ActionDescriptors.Items;
+            var actionDescriptors = SixnetContainer.GetInstance<IActionDescriptorCollectionProvider>().ActionDescriptors.Items;
             var controllerActionDescriptors = actionDescriptors.OfType<ControllerActionDescriptor>().ToList();
             var xmlComments = LoadXmlComments(options);
 

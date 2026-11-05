@@ -35,7 +35,7 @@ namespace Microsoft.AspNetCore.Authentication
                         options.SessionStore = null;
                         break;
                     case CookieStorageModel.Distributed:
-                        options.SessionStore = SixnetContainer.GetService<ITicketDistributedStore>();
+                        options.SessionStore = SixnetContainer.GetInstance<ITicketDistributedStore>();
                         break;
                     case CookieStorageModel.InMemory:
                         options.SessionStore = new CookieMemoryCacheTicketStore();

@@ -17,9 +17,9 @@ namespace Sixnet.Web.Mvc.ModelBinding.Validation
 
         public SixnetDataAnnotationsModelValidatorProvider()
         {
-            var stringLocalizerFactory = SixnetContainer.GetService<IStringLocalizerFactory>();
-            var validationAttributeAdapterProvider = SixnetContainer.GetService<IValidationAttributeAdapterProvider>();
-            var options = SixnetContainer.GetService<IOptions<MvcDataAnnotationsLocalizationOptions>>();
+            var stringLocalizerFactory = SixnetContainer.GetInstance<IStringLocalizerFactory>();
+            var validationAttributeAdapterProvider = SixnetContainer.GetInstance<IValidationAttributeAdapterProvider>();
+            var options = SixnetContainer.GetInstance<IOptions<MvcDataAnnotationsLocalizationOptions>>();
 
             _validationAttributeAdapterProvider = validationAttributeAdapterProvider;
             _options = options;

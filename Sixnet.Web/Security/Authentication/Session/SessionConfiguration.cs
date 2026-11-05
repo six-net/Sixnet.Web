@@ -27,9 +27,9 @@ namespace Sixnet.Web.Security.Authentication.Session
         public static SessionConfiguration GetSessionConfiguration()
         {
             SessionConfiguration sessionConfiguration = null;
-            if (SixnetContainer.HasService<IOptions<SessionConfiguration>>())
+            if (SixnetContainer.HasRegistered<IOptions<SessionConfiguration>>())
             {
-                sessionConfiguration = SixnetContainer.GetService<IOptions<SessionConfiguration>>()?.Value;
+                sessionConfiguration = SixnetContainer.GetInstance<IOptions<SessionConfiguration>>()?.Value;
             }
             if (sessionConfiguration == null)
             {

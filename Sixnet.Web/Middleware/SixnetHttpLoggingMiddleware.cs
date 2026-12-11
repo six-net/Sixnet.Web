@@ -1,19 +1,16 @@
 ﻿using System;
-using System.Diagnostics;
-using System.Diagnostics.Eventing.Reader;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Text;
 using System.Text.Encodings.Web;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Primitives;
 using Sixnet.DependencyInjection;
-using Sixnet.Localization;
 using Sixnet.Logging;
+using Sixnet.Serialization.Json;
 using Sixnet.Web.Utility;
 
 namespace Sixnet.Web.Middleware
@@ -100,9 +97,12 @@ namespace Sixnet.Web.Middleware
                 };
                 _ = Task.Run(() =>
                 {
-                    var logMsg = JsonSerializer.Serialize(traceMessage, options: new JsonSerializerOptions()
+                    var logMsg = SixnetJsonSerializer.Serialize(traceMessage, options =>
                     {
-                        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                        options.ConfigureSerializer = jsonOptions =>
+                        {
+                            jsonOptions.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
+                        };
                     });
                     if (traceMessage.Exception != null)
                     {
@@ -119,7 +119,8 @@ namespace Sixnet.Web.Middleware
         /// <summary>
         /// Build request info
         /// </summary>
-        /// <param name="request"></param>
+        /// <param name="context"></param>
+        /// <param name="traceMessage"></param>
         /// <param name="options"></param>
         /// <returns></returns>
         private static async Task BuildRequestInfoAsync(HttpContext context, SixnetHttpRequestTraceMessage traceMessage, SixnetHttpLogOptions options)
@@ -170,9 +171,9 @@ namespace Sixnet.Web.Middleware
                     Path = $"{request.Path}{request.QueryString.Value}",
                     Method = request.Method,
                     Body = requestBodyString,
-                    Headers = options.RecordHeader ? request.Headers : null,
                     ContentLength = request.ContentLength ?? 0,
-                    ContentType = contentType
+                    ContentType = contentType,
+                    Headers = options.RecordHeader ? request.Headers?.ToDictionary(c => c.Key, c => c.Value) : null
                 };
             }
             catch (Exception ex)
@@ -190,7 +191,8 @@ namespace Sixnet.Web.Middleware
         /// <summary>
         /// Build response info 
         /// </summary>
-        /// <param name="response"></param>
+        /// <param name="context"></param>
+        /// <param name="traceMessage"></param>
         /// <param name="options"></param>
         /// <returns></returns>
         private async Task BuildResponseInfoAsync(HttpContext context, SixnetHttpRequestTraceMessage traceMessage, SixnetHttpLogOptions options)
@@ -251,7 +253,7 @@ namespace Sixnet.Web.Middleware
                     ContentLength = response.ContentLength ?? 0,
                     StatusCode = response.StatusCode,
                     ContentType = contentType,
-                    Headers = options.RecordHeader ? response.Headers : null
+                    Headers = options.RecordHeader ? response.Headers?.ToDictionary(c => c.Key, c => c.Value) : null
                 };
             }
             catch (Exception ex)

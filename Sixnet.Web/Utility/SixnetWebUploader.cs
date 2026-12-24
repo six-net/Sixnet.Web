@@ -2,12 +2,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-
 using Microsoft.AspNetCore.Http;
-
 using Sixnet.Exceptions;
 using Sixnet.IO;
-using Sixnet.Serialization.Json;
 
 namespace Sixnet.Web.Utility
 {
@@ -64,7 +61,7 @@ namespace Sixnet.Web.Utility
             result.Files?.ForEach(r =>
             {
                 r.RelativePath = r.RelativePath.LSplit(_defaultContentRoot)[0].Trim('\\', '/');
-                r.FullPath = HttpClientHelper.GetFullPath(r.RelativePath);
+                r.FullPath = HttpClientHelper.GetFullPath(r.RelativePath, r.FileObjectName);
             });
             return result;
         }

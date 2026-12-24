@@ -15,7 +15,7 @@ namespace Sixnet.Web.Utility
         {
             get
             {
-                return SixnetContainer.GetInstance<IHttpContextAccessor>()?.HttpContext;
+                return SixnetApp.GetInstance<IHttpContextAccessor>()?.HttpContext;
             }
         }
     }

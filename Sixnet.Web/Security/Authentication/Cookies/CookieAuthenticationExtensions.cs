@@ -6,6 +6,7 @@ using Sixnet.Web.Security.Authentication.Cookies;
 using Sixnet.Web.Security.Authentication.Cookies.Ticket;
 using Sixnet.DependencyInjection;
 using Sixnet.Web.Utility;
+using Sixnet;
 
 namespace Microsoft.AspNetCore.Authentication
 {
@@ -35,7 +36,7 @@ namespace Microsoft.AspNetCore.Authentication
                         options.SessionStore = null;
                         break;
                     case CookieStorageModel.Distributed:
-                        options.SessionStore = SixnetContainer.GetInstance<ITicketDistributedStore>();
+                        options.SessionStore = SixnetApp.GetInstance<ITicketDistributedStore>();
                         break;
                     case CookieStorageModel.InMemory:
                         options.SessionStore = new CookieMemoryCacheTicketStore();

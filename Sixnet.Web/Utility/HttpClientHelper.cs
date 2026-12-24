@@ -137,7 +137,7 @@ namespace Sixnet.Web.Utility
             {
                 return path;
             }
-            string virtualPath = SixnetApplication.VirtualPath?.Trim('/', '\\');
+            string virtualPath = SixnetApp.VirtualPath?.Trim('/', '\\');
             if (!string.IsNullOrWhiteSpace(virtualPath))
             {
                 path = Path.Combine(path, virtualPath);

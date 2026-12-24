@@ -26,7 +26,7 @@ using NSwag.Generation.AspNetCore;
 using Sixnet.App;
 using Sixnet.DependencyInjection;
 using Sixnet.Model;
-using Sixnet.Security.Authentication;
+using Sixnet.Security.Jwt;
 using Sixnet.Token.Jwt;
 using Sixnet.Web.Middleware;
 using Sixnet.Web.Mvc.Filters;
@@ -153,7 +153,7 @@ namespace Sixnet.Web.Extensions
 
                 #region Jwt
 
-                var authenOptions = SixnetContainer.GetOptions<SixnetAuthenticationOptions>();
+                var authenOptions = SixnetApp.GetOptions<SixnetJwtOptions>();
                 if (webOptions.UseJwtAuthentication)
                 {
                     services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -393,9 +393,9 @@ namespace Sixnet.Web.Extensions
         static void ConfigSwaggerDoc(SixnetWebOptions options, AspNetCoreOpenApiDocumentGeneratorSettings config
             , ApiDocGroupItem groupItem)
         {
-            var title = SixnetApplication.Current.Title;
-            var version = SixnetApplication.Current.Version;
-            var docName = SixnetApplication.Current.Title;
+            var title = SixnetApp.Current.Title;
+            var version = SixnetApp.Current.Version;
+            var docName = SixnetApp.Current.Title;
 
             if (!string.IsNullOrWhiteSpace(groupItem.GroupName))
             {

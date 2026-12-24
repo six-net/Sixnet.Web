@@ -16,6 +16,7 @@ using Sixnet.App;
 using Sixnet.DependencyInjection;
 using Sixnet.Security.Authentication;
 using Sixnet.Security.Authorization;
+using Sixnet.Security.Jwt;
 using Sixnet.Session;
 using Sixnet.Web.Mvc.Controllers;
 
@@ -56,7 +57,7 @@ namespace Sixnet.Web.Security.Authorization
 
         public override async Task OnAuthorizationAsync(AuthorizationFilterContext context)
         {
-            var authOptions = SixnetContainer.GetOptions<SixnetAuthorizationOptions>() ?? _defaultAuthorizationOptions;
+            var authOptions = SixnetApp.GetOptions<SixnetAuthorizationOptions>() ?? _defaultAuthorizationOptions;
 
             // default authorize
             if (!authOptions.IgnoreDefaultAuthorize)
@@ -86,7 +87,7 @@ namespace Sixnet.Web.Security.Authorization
 
             // validate token
             var user = SixnetUserInfo.GetUserFromPrincipal(context.HttpContext.User);
-            var authenOptions = SixnetContainer.GetOptions<SixnetAuthenticationOptions>();
+            var authenOptions = SixnetApp.GetOptions<SixnetJwtOptions>();
             var tokenValidated = await SixnetAuthenticationManager.ValidateAuthenticationTokenAsync(setting =>
             {
                 setting.AppTag = user.AppTag;
@@ -127,7 +128,7 @@ namespace Sixnet.Web.Security.Authorization
             {
                 var authorizationContext = new SixnetAuthorizationContext()
                 {
-                    Application = SixnetApplication.Current,
+                    Application = SixnetApp.Current,
                     Claims = context.HttpContext.User?.Claims?.ToDictionary(c => c.Type, c => c.Value) ?? new Dictionary<string, string>(0),
                     Operation = ControllerActionDescriptorHelper.GetControllerActionDescriptorFullName(actionDescriptor),
                     User = user

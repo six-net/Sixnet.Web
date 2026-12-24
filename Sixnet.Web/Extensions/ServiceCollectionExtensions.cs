@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.AspNetCore.Mvc;
+using Sixnet;
 using Sixnet.DependencyInjection;
 using Sixnet.Serialization.Json;
 
@@ -17,7 +18,7 @@ namespace Microsoft.Extensions.DependencyInjection
         {
             services?.Configure<JsonOptions>(options =>
             {
-                var jsonOptions = SixnetContainer.GetOptions<SixnetJsonSerializationOptions>() ?? new SixnetJsonSerializationOptions();
+                var jsonOptions = SixnetApp.GetOptions<SixnetJsonSerializationOptions>() ?? new SixnetJsonSerializationOptions();
                 if (configure != null)
                 {
                     configure?.Invoke(jsonOptions);

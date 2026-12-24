@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq.Expressions;
 using Sixnet.Expressions.Linq;
-using Sixnet.Serialization;
+using Sixnet.Serialization.Json;
 using Sixnet.Web.Mvc.ModelBinding.Display.Configuration;
 
 namespace Sixnet.Web.Mvc.ModelBinding.Display
@@ -41,7 +41,7 @@ namespace Sixnet.Web.Mvc.ModelBinding.Display
         /// <param name="displayName">display name</param>
         public static void SetPropertyDisplay<TModel>(Expression<Func<TModel, dynamic>> property, string displayName)
         {
-            SetPropertyDisplay(typeof(TModel), ExpressionHelper.GetExpressionText(property), displayName);
+            SetPropertyDisplay(typeof(TModel), SixnetExpressionHelper.GetExpressionText(property), displayName);
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Sixnet.Web.Mvc.ModelBinding.Display
             {
                 return;
             }
-            DisplayConfigurationCollection typeConfigurationCollection = JsonSerializer.Deserialize<DisplayConfigurationCollection>(json);
+            DisplayConfigurationCollection typeConfigurationCollection = SixnetJsonSerializer.Deserialize<DisplayConfigurationCollection>(json);
             Configure(typeConfigurationCollection);
         }
 
